@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080909">
+  <meta name="theme-color" content="#0d0c0b">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://celestial-archive-ai.tedhangtan.workers.dev; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>The Celestial Archive · 天穹秘典</title>
   <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=9bd7acb361bc1160">
-  <link rel="stylesheet" href="gallery.css?v=be2ca7eb60bafdb1">
+  <link rel="stylesheet" href="styles.css?v=cff34a17412e26a9">
+  <link rel="stylesheet" href="gallery.css?v=7d8d52fdc3cf8eb1">
 </head>
 <body>
   <div class="film" aria-hidden="true"></div>
@@ -33,10 +33,13 @@
 
   <section class="entry is-active" id="entry" aria-labelledby="entry-title">
     <div class="entry-art" aria-hidden="true"></div>
-    <div class="cover-mechanism" aria-hidden="true"><i class="cover-ring"></i><i class="cover-ring secondary"></i><i class="cover-chain"></i><span class="cover-ribbon">THE CELESTIAL ARCHIVE · ENTER A WORLD WITHIN</span><i class="cover-checker"></i></div>
-<div class="gallery-art" aria-hidden="true"><div class="gallery-orbit"></div><img class="art-moon" src="assets/cards/r1/approved/major-18-the-moon.webp" alt=""><img class="art-star" src="assets/cards/r1/generated/major-17-the-star.webp" alt=""><span class="art-caption">THE CELESTIAL COLLECTION / 78 CARDS</span></div>
+    <div class="cover-axis" aria-hidden="true"></div>
+    <div class="gallery-art cover-dial" aria-hidden="true">
+      <div class="gallery-orbit"></div>
+      <img class="art-moon" src="assets/cards/r1/approved/major-18-the-moon.webp" alt="">
+      <span class="cover-glyph">穹</span>
+    </div>
     <div class="entry-copy">
-      <p class="eyebrow">A PRIVATE PRACTICE · 一场私人的仪式</p>
       <h1 id="entry-title"><span>The Celestial Archive</span><small>天穹秘典</small></h1>
       <p class="entry-lede" data-i18n="entryLede">A private archive for questions, symbols, and the cards that find you.</p>
       <button class="seal-button" id="enter-button" type="button">
@@ -52,7 +55,7 @@
     <header class="topbar">
       <button class="brand route-control" type="button" data-route="gateway" aria-label="Return to gateway">
         <span class="brand-sigil">✦</span>
-        <span><b>The Celestial Archive</b><small>天穹秘典 · MYSTERY TAROT</small></span>
+        <span><b>The Celestial Archive</b><small>天穹秘典</small></span>
       </button>
       <nav class="primary-nav" aria-label="Main navigation">
         <button class="route-control" type="button" data-route="ritual" data-i18n="navReading">Reading</button>
@@ -71,75 +74,85 @@
       <section class="view gateway is-active" data-view="gateway" aria-labelledby="gateway-title">
         <div class="bg-layer"></div>
         <div class="gateway-heading">
-          <p class="eyebrow">THE CELESTIAL ARCHIVE · 天穹秘典</p>
-          <h2 id="gateway-title" data-i18n="gatewayTitle">Choose a threshold.</h2>
-          <p data-i18n="gatewayLede">Each room keeps its own rhythm, but every path returns to the same sky.</p>
+          <h2 id="gateway-title" data-i18n="gatewayTitle">Return to the stars.</h2>
+          <p data-i18n="gatewayLede">Begin a reading, browse the cards, or return to a saved reflection.</p>
+          <div class="gateway-map" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-<div class="gallery-art" aria-hidden="true"><div class="gallery-orbit"></div><img class="art-moon" src="assets/cards/r1/approved/major-18-the-moon.webp" alt=""><img class="art-star" src="assets/cards/r1/generated/major-17-the-star.webp" alt=""><span class="art-caption">THE CELESTIAL COLLECTION / 78 CARDS</span></div>
         <nav class="gateway-grid" aria-label="Primary destinations">
           <button class="gateway-card primary route-control" type="button" data-route="ritual">
-            <span class="gateway-index">01 / DRAW</span>
+            <span class="gateway-mark" aria-hidden="true">☾</span>
             <span class="gateway-title" data-i18n="ritual">Enter the Ritual</span>
-            <span class="gateway-zh">入仪</span>
             <span class="gateway-desc" data-i18n="ritualDesc">Ask, shuffle, reveal, understand.</span>
-            <span class="gateway-arrow">↗</span>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
           </button>
           <button class="gateway-card route-control" type="button" data-route="arcana">
-            <span class="gateway-index">02 / 78</span>
+            <span class="gateway-mark" aria-hidden="true">✧</span>
             <span class="gateway-title" data-i18n="arcana">Arcana</span>
-            <span class="gateway-zh">秘仪之牌</span>
             <span class="gateway-desc" data-i18n="arcanaDesc">Browse the complete celestial deck.</span>
-            <span class="gateway-arrow">↗</span>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
           </button>
           <button class="gateway-card route-control" type="button" data-route="chamber">
-            <span class="gateway-index">03 / SAVED</span>
+            <span class="gateway-mark" aria-hidden="true">◇</span>
             <span class="gateway-title" data-i18n="chamber">Reading Chamber</span>
-            <span class="gateway-zh">占卜室</span>
             <span class="gateway-desc" data-i18n="chamberDesc">Return only to readings you chose to keep.</span>
-            <span class="gateway-arrow">↗</span>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
           </button>
           <button class="gateway-card route-control" type="button" data-route="grimoire">
-            <span class="gateway-index">04 / LEARN</span>
+            <span class="gateway-mark" aria-hidden="true">✦</span>
             <span class="gateway-title" data-i18n="grimoire">Grimoire</span>
-            <span class="gateway-zh">秘典</span>
             <span class="gateway-desc" data-i18n="grimoireDesc">Six chapters on reading with care.</span>
-            <span class="gateway-arrow">↗</span>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
           </button>
         </nav>
-        <p class="gateway-foot">78 ORIGINAL CARDS · A SPACE TO PAUSE · KEPT ON YOUR DEVICE</p>
       </section>
 
       <section class="view ritual" data-view="ritual" aria-labelledby="ritual-title">
         <div class="bg-layer"></div>
         <header class="page-heading">
-          <p class="eyebrow">01 · DRAW / 入仪</p>
           <h2 id="ritual-title" data-i18n="ritual">Enter the Ritual</h2>
           <p data-i18n="ritualPageLede">Name what is moving through you—or leave the question unspoken.</p>
         </header>
         <div class="ritual-board">
-          <div class="question-panel manuscript" id="question-panel"><div class="manuscript-heading"><span class="folio-number">FOLIO I · 壹</span><h3>The Question <small lang="zh">问心</small></h3><div class="manuscript-sigil" aria-hidden="true">☾<span>✦</span></div></div>
+          <div class="question-panel manuscript" id="question-panel"><div class="manuscript-heading"><h3><span data-i18n="readingSetup">Reading setup</span></h3></div>
+            <fieldset class="ai-presets reading-setup">
+              <legend class="sr-only" data-i18n="readingSetup">Reading setup</legend>
+              <label><span data-i18n="readingTopic">Topic</span><select id="ai-topic"></select></label>
+              <fieldset class="spread-size">
+                <legend data-i18n="spreadSize">Number of cards</legend>
+                <div class="spread-options">
+                  <label><input type="radio" name="spread-size" value="3" checked><span data-i18n="threeCards">3 cards</span></label>
+                  <label><input type="radio" name="spread-size" value="5"><span data-i18n="fiveCards">5 cards</span></label>
+                </div>
+              </fieldset>
+            </fieldset>
             <div class="question-writing-box"><label for="question" data-i18n="questionLabel">Your question · optional</label>
             <textarea id="question" aria-describedby="question-help" maxlength="280" data-i18n-placeholder="questionPlaceholder" placeholder="What deserves my attention now?"></textarea>
             <small id="question-help" data-i18n="questionHelp">Write your question in the box above, or leave it blank. Your words stay on this device.</small></div>
-            <fieldset id="ai-presets" class="ai-presets"><legend>Optional reading focus · 可选解读方向</legend><p>Your writing stays on this device. AI uses only these choices and cards. · 文字留在本机；AI 只使用选项与卡牌。</p></fieldset>
+            <details class="focus-options">
+              <summary data-i18n="optionalAiFocus">Optional AI focus</summary>
+              <fieldset id="ai-presets" class="ai-presets">
+                <legend class="sr-only" data-i18n="optionalAiFocus">Optional AI focus</legend>
+                <p data-i18n="aiFocusHelp">AI uses these choices and your drawn cards.</p>
+              </fieldset>
+            </details>
             <fieldset class="draw-methods"><legend data-i18n="chooseMethod">Next, choose how to draw</legend><div class="question-actions">
-              <button class="button gold draw-method" id="begin-ritual" type="button"><span data-i18n="tapDraw">Shuffle &amp; tap cards</span><small data-i18n="tapDrawHelp">Choose three cards by tapping. No camera needed.</small></button>
-              <button class="button ghost draw-method" id="hand-ritual" type="button"><span data-i18n="handDraw">Shuffle &amp; use Hand Ritual</span><small data-i18n="handDrawHelp">Use your camera and pinch to choose three cards.</small></button>
+              <button class="button gold draw-method" id="begin-ritual" type="button"><span data-i18n="tapDraw">Tap to draw</span><small data-i18n="tapDrawHelp">Choose cards without a camera.</small></button>
+              <button class="button ghost draw-method" id="hand-ritual" type="button"><span data-i18n="handDraw">Hand Ritual</span><small data-i18n="handDrawHelp">Use your camera to pinch and select.</small></button>
             </div></fieldset>
-            <p class="microcopy" data-i18n="privacy">Nothing is saved unless you explicitly choose Save.</p>
           </div>
 
-          <div class="draw-panel manuscript" id="draw-panel" hidden><div class="manuscript-heading"><span class="folio-number">FOLIO II · 贰</span><h3>The Gathering <small lang="zh">聚牌</small></h3><div class="manuscript-sigil" aria-hidden="true">☾<span>✦</span></div></div>
+          <div class="draw-panel manuscript" id="draw-panel" hidden><div class="manuscript-heading"><h3 data-i18n="gathering">Draw your cards</h3></div>
             <div class="ritual-stage-rail" id="ritual-stage-rail" aria-label="Reading progress">
-              <span data-reading-stage="choose">01 · Choose<br><small>选择</small></span>
-              <span data-reading-stage="draw">02 · Draw<br><small>抽牌</small></span>
-              <span data-reading-stage="reveal">03 · Reveal<br><small>揭示</small></span>
-              <span data-reading-stage="meaning">04 · Meaning<br><small>牌义</small></span>
+              <span data-reading-stage="choose"><i aria-hidden="true">01</i><b>Choose</b><small lang="zh">选择</small></span>
+              <span data-reading-stage="draw"><i aria-hidden="true">02</i><b>Draw</b><small lang="zh">抽牌</small></span>
+              <span data-reading-stage="reveal"><i aria-hidden="true">03</i><b>Reveal</b><small lang="zh">揭示</small></span>
+              <span data-reading-stage="meaning"><i aria-hidden="true">04</i><b>Meaning</b><small lang="zh">牌义</small></span>
             </div>
             <div class="ritual-instruction">
-              <span id="draw-instruction" data-i18n="chooseThree">Choose three cards.</span>
-              <b id="draw-progress">0 / 3</b>
+              <span id="draw-instruction" aria-live="polite">Choose 3 cards.</span>
+              <b id="draw-progress" aria-live="polite">0 / 3</b>
               <button class="restart-draw-control" id="restart-draw" type="button"><span aria-hidden="true">↻</span><span data-i18n="restartDraw">Restart draw</span></button>
+              <button class="restart-draw-control" id="change-reading-setup" type="button" data-i18n="changeSetup">Change setup</button>
             </div>
             <div class="deck-selector" id="deck-selector">
               <div class="deck-resolve-mark" aria-hidden="true">
@@ -147,7 +160,7 @@
                 <span>78</span>
               </div>
               <button class="deck-scroll-button" id="deck-scroll-prev" type="button" aria-label="Scroll deck left">←</button>
-              <div class="deck-fan" id="deck-fan" role="listbox" aria-label="Choose three cards from the shuffled 78-card deck" tabindex="0"></div>
+              <div class="deck-fan" id="deck-fan" role="listbox" aria-label="Shuffled 78-card deck" aria-multiselectable="true" tabindex="0"></div>
               <button class="deck-scroll-button" id="deck-scroll-next" type="button" aria-label="Scroll deck right">→</button>
             </div>
             <div class="deck-position" aria-live="polite">
@@ -158,10 +171,10 @@
             <button class="button gold reveal-button" id="reveal-cards" type="button" disabled data-i18n="reveal">Reveal the reading</button>
           </div>
 
-          <article class="meaning-panel manuscript" id="meaning-panel" hidden><div class="folio-number">FOLIO III · 叁 / THE READING · 解读</div>
+          <article class="meaning-panel manuscript" id="meaning-panel" hidden>
             <div class="meaning-head">
               <div>
-                <p class="eyebrow">PAST · PRESENT · POSSIBILITY</p>
+                <p class="eyebrow" id="reading-topic" hidden></p>
                 <h3 data-i18n="meaningTitle">The pattern between the cards</h3>
               </div>
               <button class="icon-button" id="close-meaning" type="button" aria-label="Close meaning">×</button>
@@ -169,6 +182,7 @@
             <div class="meaning-grid" id="meaning-grid"></div>
             <div class="synthesis">
               <p class="eyebrow" data-i18n="synthesis">SYNTHESIS</p>
+              <p id="topic-reflection" hidden></p>
               <p id="synthesis-copy" data-i18n="synthesisCopy">A beginning asks for trust, uncertainty asks for patience, and the heart asks to remain open. Move carefully, but keep moving.</p>
             </div>
             <section class="ai-reading" aria-labelledby="ai-title"><h4 id="ai-title">A focused reflection · 聚焦解读</h4><p id="ai-context"></p><p>Optional Gemini AI · Reflection, not prediction. Google may use free-tier inputs and outputs for product improvement and human review. Your written question is never sent. · 可选 Gemini AI：用于反思而非预测。Google 可能使用免费服务的输入和输出改进产品并进行人工审核。不会发送你填写的问题。</p><label><input id="ai-consent" type="checkbox"> I am 18 or older and agree to send only the choices and cards shown above. · 我已满18岁，同意仅发送上方选项与卡牌。</label><p>Free AI is unavailable in the EEA, Switzerland and UK. · 欧洲经济区、瑞士和英国不提供此免费 AI 功能。</p><button class="button" type="button" id="ai-generate">Focus this reading · 聚焦本次解读</button><p id="ai-status" role="status" aria-live="polite"></p></section>
@@ -192,7 +206,7 @@
       <section class="view arcana" data-view="arcana" aria-labelledby="arcana-title">
         <div class="bg-layer"></div>
         <header class="page-heading inline-heading">
-          <div><p class="eyebrow">02 · 78 / 秘仪之牌</p><h2 id="arcana-title" data-i18n="arcana">Arcana</h2></div>
+          <div><h2 id="arcana-title" data-i18n="arcana">Arcana</h2></div>
           <label class="search-field"><span class="sr-only">Search cards</span><input id="card-search" type="search" data-i18n-placeholder="searchCards" placeholder="Search all 78 cards"><span>⌕</span></label>
         </header>
         <div class="filter-row" role="group" aria-label="Card filters">
@@ -204,29 +218,27 @@
           <button class="chip" type="button" data-filter="pentacles">Pentacles · 星币</button>
         </div>
         <div class="arcana-grid" id="arcana-grid"></div>
-        <p class="proof-limit" data-i18n="proofLimit">Complete approved R1.0 deck: 78 named original raster faces and one universal lunar back.</p>
+        <p class="proof-limit" data-i18n="proofLimit">78 original cards.</p>
       </section>
 
       <section class="view chamber" data-view="chamber" aria-labelledby="chamber-title">
         <div class="bg-layer"></div>
         <header class="page-heading chamber-heading">
-          <p class="eyebrow">03 · SAVED / 占卜室</p>
           <h2 id="chamber-title" data-i18n="chamber">Reading Chamber</h2>
-          <p data-i18n="chamberLede">A finite moving gallery. Only the selected reading comes fully into view.</p>
+          <p data-i18n="chamberLede">Readings you chose to save on this device.</p>
         </header>
         <div class="gallery-shell">
           <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Previous reading">←</button>
           <div class="session-gallery" id="session-gallery" tabindex="0"></div>
           <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Next reading">→</button>
         </div>
-        <div class="gallery-index"><span id="gallery-current">00</span><i></i><span id="gallery-total">00</span></div>
+        <div class="gallery-index" aria-live="polite"><span id="gallery-current">00</span><i></i><span id="gallery-total">00</span></div>
       </section>
 
       <section class="view grimoire" data-view="grimoire" aria-labelledby="grimoire-title">
         <div class="bg-layer"></div>
         <div class="book-layout">
           <aside class="chapter-nav">
-            <p class="eyebrow">04 · LEARN / 秘典</p>
             <h2 id="grimoire-title" data-i18n="grimoire">Grimoire</h2>
             <div id="chapter-list"></div>
           </aside>
@@ -295,7 +307,8 @@
       <section id="hand-tutorial" class="hand-tutorial" hidden aria-labelledby="hand-tutorial-title">
         <p class="eyebrow">A QUICK GUIDE · 手势入门</p><h2 id="hand-tutorial-title">Draw with your hand · 用手势抽牌</h2>
         <video id="hand-tutorial-video" controls muted playsinline preload="metadata" poster="assets/tutorial/hand-ritual-poster.jpg" aria-label="Illustrated Hand Ritual demonstration; instructions follow below"><source src="assets/tutorial/hand-ritual.mp4" type="video/mp4"></video>
-        <ol><li>Open palm + move left or right to browse. · 张开手掌，左右移动以浏览。</li><li>Point with one finger to aim. · 伸出食指瞄准。</li><li>Pinch and hold briefly to select one card. · 捏合并短暂停留，选取一张牌。</li><li>Open your hand before pinching again. Choose three cards. · 张开手后再次捏合，共选三张牌。</li></ol>
+        <p id="hand-tutorial-spread" data-i18n="tutorialSpread" hidden>The video shows a 3-card example. Keep drawing until you reach 5.</p>
+        <ol><li>Open palm + move left or right to browse. · 张开手掌，左右移动以浏览。</li><li>Point with one finger to aim. · 伸出食指瞄准。</li><li>Pinch and hold briefly to select one card. · 捏合并短暂停留，选取一张牌。</li><li>Open your hand before pinching again. · 张开手后再次捏合。</li></ol>
         <p>No camera is used for this video. Enable tracking afterward, or tap cards instead. · 教学视频不使用摄像头；之后可启用追踪，也可点击选牌。</p>
         <button class="button gold" id="hand-tutorial-done" type="button">Skip / Continue to ritual · 跳过 / 开始仪式</button>
       </section>
@@ -311,7 +324,7 @@
           <div class="gesture-zones" aria-hidden="true"><i data-zone="0">OPEN PALM · BROWSE</i><i data-zone="1">ONE FINGER · AIM</i><i data-zone="2">PINCH · SELECT</i></div>
           <div class="gesture-card-hud" aria-live="polite">
             <button class="gesture-candidate-card" id="gesture-candidate-card" type="button" aria-label="Draw highlighted hidden card 01 of 78"><small>HIGHLIGHTED</small><span id="gesture-candidate-index">01 / 78</span><em>TAP OR PINCH · 点击或捏合</em></button>
-            <div class="gesture-picked-cards" id="gesture-picked-cards"><i>01</i><i>02</i><i>03</i></div>
+            <div class="gesture-picked-cards" id="gesture-picked-cards"></div>
           </div>
           <div class="gesture-reticle"><span>✦</span></div>
           <div class="gesture-pointer" id="gesture-pointer" aria-hidden="true"><i></i><span>HAND · 手</span></div>
@@ -409,10 +422,10 @@
   </div>
 
   <script src="data.js?v=492b2d770365a5c2"></script>
-  <script src="logic.js?v=f94e6986cf8e660e"></script>
+  <script src="logic.js?v=87b56525ed2c52ff"></script>
   <script src="assets/vendor/mediapipe-hands/hands.js?v=a68b21c9553d6143"></script>
-  <script src="ai-contract.js?v=6b29bc6e919afc35"></script>
+  <script src="ai-contract.js?v=d85c4895e5873fd9"></script>
   <script src="ai-config.js?v=6260b36f5057c955"></script>
-  <script src="app.js?v=a4bf4b9e965d5ff0"></script>
+  <script src="app.js?v=6716090758393b8d"></script>
 </body>
 </html>

@@ -31,3 +31,9 @@ Publication approved by user: publish the complete journal/manuscript design, la
 Hand Ritual first-use tutorial: 16-second original schematic MP4, four gesture steps, bilingual text equivalent, skip/continue and replay; per-browser versioned seen marker, storage failures safe, reduced-motion manual playback, no camera request during tutorial. First/return/replay paths verified in browser. Tutorial remains a local preview; approved question-flow commit 02eef78 deployed successfully.
 
 Approved Remotion tutorial exported and integrated: 24s, 1920×1080, 60fps, H.264, silent, 1.7MB. Full decode and contact-sheet inspection passed. First-use, skip, replay, reduced motion and blocked storage tested. Publishing tutorial and source with approval.
+
+## Celestial reference refinement
+
+The chosen direction uses near-black rooms, brass orbital lines, and the Archive’s own art for the cover, navigation, deck, and ritual. Meanings, saved readings, and guide chapters use warm paper with dark ink. An ivory-to-night cover leads into a two-column gateway with stacked brass destinations. Ritual progress follows a horizontal orbital rail. The deck has a suit rail, the chamber puts saved readings beside its heading, and guide chapters use staggered tiles beside the paper page. Carry the same palette into settings, dialogs, and exported readings.
+
+Reuse the current fonts, artwork, controls, and ritual lifecycle. Verify wide and narrow layouts, English and Chinese labels, keyboard access, tap and Hand Ritual paths, and the three- and five-card save and export flows. Work is on a local branch based on the ritual update.

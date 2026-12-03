@@ -250,10 +250,8 @@ html[data-language="bilingual"] .gateway-zh{display:none}
 .gateway-heading>p.bilingual-lines>[lang="zh"]{background:rgba(8,9,9,.6);color:#e0ba6f;font-size:.78em;font-weight:700;text-shadow:0 1px 5px #000}
 
 /* Restart keeps the question and reshuffles only the current draw. */
-.restart-draw-control{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin-left:14px;padding:5px 11px;border:1px solid rgba(213,180,112,.44);background:rgba(8,9,9,.54);color:var(--paper);cursor:pointer;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s,border-color .25s}
-.restart-draw-control:hover,.restart-draw-control:focus-visible{transform:translateY(-2px);border-color:var(--gold-bright);background:var(--gold);color:var(--ink)}
-.restart-draw-control>span:first-child{color:var(--gold-bright);font-size:15px;line-height:1;transition:rotate .45s var(--ease)}
-.restart-draw-control:hover>span:first-child{color:inherit;rotate:-180deg}
+.restart-draw-control{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin-left:14px;padding:5px 11px;border:1px solid rgba(213,180,112,.44);background:rgba(8,9,9,.54);color:var(--paper);cursor:pointer;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background-color 150ms ease-out,scale 150ms ease-out}
+.restart-draw-control>span[aria-hidden]{color:currentColor;font-size:15px;line-height:1}
 .restart-draw-control .bilingual-lines{align-items:flex-start;gap:1px;text-align:left}.restart-draw-control .bilingual-lines>[lang="zh"]{font-size:.78em}
 .draw-panel.is-restarting,.meaning-panel.is-restarting{pointer-events:none;animation:restartDrawFold .38s cubic-bezier(.4,0,.2,1) both}
 @keyframes restartDrawFold{0%{opacity:1;transform:none;filter:none}58%{opacity:.55;transform:scale(.975) translateY(8px);filter:blur(2px) brightness(1.28)}100%{opacity:0;transform:scale(.94) translateY(20px);filter:blur(8px)}}

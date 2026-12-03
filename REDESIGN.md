@@ -81,3 +81,7 @@ Body copy stays in Manrope/Noto Sans SC. Motion and save/export code is unchange
 Font sources: Google Fonts ofl/cormorantgaramond and ofl/notoserifsc. Subset with fonttools pyftsubset plus Brotli: use all characters from app/index.html, app/app.js and app/data.js for Chinese; Latin U+0000-024F and U+2000-206F for the English face. Preserve all layout features and variable weights.
 
 Validation: desktop gateway/guide, 390px phone gateway, declared bilingual font pairing, no document horizontal overflow at 805px, JavaScript syntax and entrance regression checks. Save/export function source remains unchanged. Physical-device rendering not tested.
+
+## Celestial typography
+
+[Bodoni Moda](https://github.com/indestructible-type/Bodoni) supplies the Latin display type for the app and report headings. [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) appears only in the cover seal as a single-glyph subset. Both WOFF2 files are bundled in the offline core with the existing Manrope and Noto faces. Their OFL notices are in `app/assets/fonts/`.

@@ -1,4 +1,5 @@
 import '../app/ai-contract.js';
+import '../app/logic.js';
 import deck from './cards.json' with {type:'json'};
 const contract = globalThis.CELESTIAL_AI;
 const restricted = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB'.split(' '));
@@ -28,10 +29,10 @@ export default {
       // shortcut: Cloudflare-local per-IP limits are approximate; the unbilled provider quota remains the hard cap.
       if(!(await env.AI_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success) return respond(429,{error:'quota'});
       const context=Object.fromEntries(Object.keys(contract.presets).map(key=>[key,contract.presets[key][input[key]][0]]));
-      const cards=input.cards.map((item,index)=>{const card=deck.find(card=>card.id===item.id);return {name:card.name,zh:card.zh,position:['situation','challenge','guidance'][index],orientation:item.reversed?'reversed':'upright',meaning:card[item.reversed?'reversed':'upright']};});
+      const cards=input.cards.map((item,index)=>{const card=deck.find(card=>card.id===item.id);return {name:card.name,zh:card.zh,position:globalThis.CELESTIAL_LOGIC.spreadPositions[index][1],orientation:item.reversed?'reversed':'upright',meaning:card[item.reversed?'reversed':'upright']};});
       const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',{
         method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.Celestial_Archieve},signal:AbortSignal.timeout(20000),
-        body:JSON.stringify({systemInstruction:{parts:[{text:'Write a concise tarot reflection for the supplied preset context. Ground it in all three named cards, their positions and orientations using only the supplied meanings. Give one concrete observable next step. Never invent personal facts, predict outcomes or claim to know another person’s thoughts. No medical, legal or financial advice. Explicitly frame interpretation as a possibility, not fact. Return equivalent English (target 300 characters, never over 350) and Simplified Chinese (target 100 characters, never over 140), each one compact paragraph of 3 short sentences. Mention each card briefly, then give one action. No markdown.'}]},contents:[{role:'user',parts:[{text:JSON.stringify({context,cards})}]}],generationConfig:{maxOutputTokens:800,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{en:{type:'STRING'},zh:{type:'STRING'}},required:['en','zh']}}})
+        body:JSON.stringify({systemInstruction:{parts:[{text:'Write a concise tarot reflection for the supplied preset context. Ground it in all named cards, their positions and orientations using only the supplied meanings. Give one concrete observable next step. Never invent personal facts, predict outcomes or claim to know another person’s thoughts. No medical, legal or financial advice. Explicitly frame interpretation as a possibility, not fact. Return equivalent English (target 300 characters, never over 350) and Simplified Chinese (target 100 characters, never over 140), each one compact paragraph of 3 short sentences. Mention each card briefly, then give one action. No markdown.'}]},contents:[{role:'user',parts:[{text:JSON.stringify({context,cards})}]}],generationConfig:{maxOutputTokens:800,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{en:{type:'STRING'},zh:{type:'STRING'}},required:['en','zh']}}})
       });
       if(!response.ok){
         const failure=await response.json().catch(()=>({}));
