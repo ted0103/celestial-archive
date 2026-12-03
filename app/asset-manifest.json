@@ -1,8 +1,8 @@
 {
-  "releaseId": "cd37257f7db4c350",
+  "releaseId": "c8d8ea99669679f6",
   "generatedAt": "2026-10-24T00:00:00Z",
   "totals": {
-    "coreBytes": 12168256,
+    "coreBytes": 12177013,
     "gestureBytes": 20795419
   },
   "files": [
@@ -17,14 +17,14 @@
       "url": "./ai-contract.js",
       "mime": "text/javascript; charset=utf-8",
       "pack": "core",
-      "bytes": 1942,
-      "sha256": "6b29bc6e919afc35f106b8132a66f1a0c780fac3793aa0bad658787c2cff8694"
+      "bytes": 2125,
+      "sha256": "d85c4895e5873fd9264506d7ac5d1a760cfca1f822e31b281ca40d121416d5aa"
     },
     {
       "url": "./app.js",
-      "bytes": 129866,
+      "bytes": 133502,
       "mime": "text/javascript; charset=utf-8",
-      "sha256": "a4bf4b9e965d5ff08fceb57df54ed17aaf8bf48925be8b612c55c3011b49a410",
+      "sha256": "ed782ca74dac04368690ab44a791a52415dbe84b253da00c7f8885420449341b",
       "pack": "core"
     },
     {
@@ -808,21 +808,21 @@
       "url": "./gallery.css",
       "mime": "text/css; charset=utf-8",
       "pack": "core",
-      "bytes": 55572,
-      "sha256": "be2ca7eb60bafdb14b08f2f27d64bc8c1446a2e537df96722183ffd9d378b09b"
+      "bytes": 59338,
+      "sha256": "a9f21a9e756d805ce49629a3f04631d093051699096f10760ba782d453cbbe4e"
     },
     {
       "url": "./index.html",
-      "bytes": 33206,
+      "bytes": 34207,
       "mime": "text/html; charset=utf-8",
-      "sha256": "9f1914e4199c1db0bb91975e59d118f9317757c0348e6aee21bf58fadb7a7e7d",
+      "sha256": "57b83fbfcd09af44db897f12f26efd7e3078500ac621e19917299dd75e78a008",
       "pack": "core"
     },
     {
       "url": "./logic.js",
-      "bytes": 6824,
+      "bytes": 7281,
       "mime": "text/javascript; charset=utf-8",
-      "sha256": "f94e6986cf8e660ef56af9f140465700ce8ce11aaad9d38cf9e746bd614d6c11",
+      "sha256": "87b56525ed2c52ffdd961c30842de84e23c1f9b36417750ad8f5b949912ef4c8",
       "pack": "core"
     },
     {
@@ -834,9 +834,9 @@
     },
     {
       "url": "./styles.css",
-      "bytes": 109701,
+      "bytes": 109415,
       "mime": "text/css; charset=utf-8",
-      "sha256": "9bd7acb361bc116091a032fec66df14fc7225848b15ce802235d6dd9f51a365c",
+      "sha256": "cff34a17412e26a93dc7987fef37bd49d2283592ffaf845cb4b10d101934ff55",
       "pack": "core"
     }
   ]

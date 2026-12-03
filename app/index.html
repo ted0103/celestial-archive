@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=9bd7acb361bc1160">
-  <link rel="stylesheet" href="gallery.css?v=be2ca7eb60bafdb1">
+  <link rel="stylesheet" href="styles.css?v=cff34a17412e26a9">
+  <link rel="stylesheet" href="gallery.css?v=a9f21a9e756d805c">
 </head>
 <body>
   <div class="film" aria-hidden="true"></div>
@@ -117,14 +117,25 @@
           <p data-i18n="ritualPageLede">Name what is moving through you—or leave the question unspoken.</p>
         </header>
         <div class="ritual-board">
-          <div class="question-panel manuscript" id="question-panel"><div class="manuscript-heading"><span class="folio-number">FOLIO I · 壹</span><h3>The Question <small lang="zh">问心</small></h3><div class="manuscript-sigil" aria-hidden="true">☾<span>✦</span></div></div>
+          <div class="question-panel manuscript" id="question-panel"><div class="manuscript-heading"><span class="folio-number">FOLIO I · 壹</span><h3><span data-i18n="readingSetup">Reading setup</span></h3><div class="manuscript-sigil" aria-hidden="true">☾<span>✦</span></div></div>
+            <fieldset class="ai-presets reading-setup">
+              <legend class="sr-only" data-i18n="readingSetup">Reading setup</legend>
+              <label><span data-i18n="readingTopic">Topic</span><select id="ai-topic"></select></label>
+              <fieldset class="spread-size">
+                <legend data-i18n="spreadSize">Number of cards</legend>
+                <div class="spread-options">
+                  <label><input type="radio" name="spread-size" value="3" checked><span data-i18n="threeCards">3 cards</span></label>
+                  <label><input type="radio" name="spread-size" value="5"><span data-i18n="fiveCards">5 cards</span></label>
+                </div>
+              </fieldset>
+            </fieldset>
             <div class="question-writing-box"><label for="question" data-i18n="questionLabel">Your question · optional</label>
             <textarea id="question" aria-describedby="question-help" maxlength="280" data-i18n-placeholder="questionPlaceholder" placeholder="What deserves my attention now?"></textarea>
             <small id="question-help" data-i18n="questionHelp">Write your question in the box above, or leave it blank. Your words stay on this device.</small></div>
             <fieldset id="ai-presets" class="ai-presets"><legend>Optional reading focus · 可选解读方向</legend><p>Your writing stays on this device. AI uses only these choices and cards. · 文字留在本机；AI 只使用选项与卡牌。</p></fieldset>
             <fieldset class="draw-methods"><legend data-i18n="chooseMethod">Next, choose how to draw</legend><div class="question-actions">
-              <button class="button gold draw-method" id="begin-ritual" type="button"><span data-i18n="tapDraw">Shuffle &amp; tap cards</span><small data-i18n="tapDrawHelp">Choose three cards by tapping. No camera needed.</small></button>
-              <button class="button ghost draw-method" id="hand-ritual" type="button"><span data-i18n="handDraw">Shuffle &amp; use Hand Ritual</span><small data-i18n="handDrawHelp">Use your camera and pinch to choose three cards.</small></button>
+              <button class="button gold draw-method" id="begin-ritual" type="button"><span data-i18n="tapDraw">Shuffle &amp; tap cards</span><small data-i18n="tapDrawHelp">Tap to choose cards. No camera needed.</small></button>
+              <button class="button ghost draw-method" id="hand-ritual" type="button"><span data-i18n="handDraw">Shuffle &amp; use Hand Ritual</span><small data-i18n="handDrawHelp">Use your camera and pinch to choose cards.</small></button>
             </div></fieldset>
             <p class="microcopy" data-i18n="privacy">Nothing is saved unless you explicitly choose Save.</p>
           </div>
@@ -137,9 +148,10 @@
               <span data-reading-stage="meaning">04 · Meaning<br><small>牌义</small></span>
             </div>
             <div class="ritual-instruction">
-              <span id="draw-instruction" data-i18n="chooseThree">Choose three cards.</span>
-              <b id="draw-progress">0 / 3</b>
+              <span id="draw-instruction" aria-live="polite">Choose 3 cards.</span>
+              <b id="draw-progress" aria-live="polite">0 / 3</b>
               <button class="restart-draw-control" id="restart-draw" type="button"><span aria-hidden="true">↻</span><span data-i18n="restartDraw">Restart draw</span></button>
+              <button class="restart-draw-control" id="change-reading-setup" type="button" data-i18n="changeSetup">Change setup</button>
             </div>
             <div class="deck-selector" id="deck-selector">
               <div class="deck-resolve-mark" aria-hidden="true">
@@ -147,7 +159,7 @@
                 <span>78</span>
               </div>
               <button class="deck-scroll-button" id="deck-scroll-prev" type="button" aria-label="Scroll deck left">←</button>
-              <div class="deck-fan" id="deck-fan" role="listbox" aria-label="Choose three cards from the shuffled 78-card deck" tabindex="0"></div>
+              <div class="deck-fan" id="deck-fan" role="listbox" aria-label="Shuffled 78-card deck" aria-multiselectable="true" tabindex="0"></div>
               <button class="deck-scroll-button" id="deck-scroll-next" type="button" aria-label="Scroll deck right">→</button>
             </div>
             <div class="deck-position" aria-live="polite">
@@ -161,7 +173,7 @@
           <article class="meaning-panel manuscript" id="meaning-panel" hidden><div class="folio-number">FOLIO III · 叁 / THE READING · 解读</div>
             <div class="meaning-head">
               <div>
-                <p class="eyebrow">PAST · PRESENT · POSSIBILITY</p>
+                <p class="eyebrow" id="reading-topic" hidden></p>
                 <h3 data-i18n="meaningTitle">The pattern between the cards</h3>
               </div>
               <button class="icon-button" id="close-meaning" type="button" aria-label="Close meaning">×</button>
@@ -169,6 +181,7 @@
             <div class="meaning-grid" id="meaning-grid"></div>
             <div class="synthesis">
               <p class="eyebrow" data-i18n="synthesis">SYNTHESIS</p>
+              <p id="topic-reflection" hidden></p>
               <p id="synthesis-copy" data-i18n="synthesisCopy">A beginning asks for trust, uncertainty asks for patience, and the heart asks to remain open. Move carefully, but keep moving.</p>
             </div>
             <section class="ai-reading" aria-labelledby="ai-title"><h4 id="ai-title">A focused reflection · 聚焦解读</h4><p id="ai-context"></p><p>Optional Gemini AI · Reflection, not prediction. Google may use free-tier inputs and outputs for product improvement and human review. Your written question is never sent. · 可选 Gemini AI：用于反思而非预测。Google 可能使用免费服务的输入和输出改进产品并进行人工审核。不会发送你填写的问题。</p><label><input id="ai-consent" type="checkbox"> I am 18 or older and agree to send only the choices and cards shown above. · 我已满18岁，同意仅发送上方选项与卡牌。</label><p>Free AI is unavailable in the EEA, Switzerland and UK. · 欧洲经济区、瑞士和英国不提供此免费 AI 功能。</p><button class="button" type="button" id="ai-generate">Focus this reading · 聚焦本次解读</button><p id="ai-status" role="status" aria-live="polite"></p></section>
@@ -295,7 +308,8 @@
       <section id="hand-tutorial" class="hand-tutorial" hidden aria-labelledby="hand-tutorial-title">
         <p class="eyebrow">A QUICK GUIDE · 手势入门</p><h2 id="hand-tutorial-title">Draw with your hand · 用手势抽牌</h2>
         <video id="hand-tutorial-video" controls muted playsinline preload="metadata" poster="assets/tutorial/hand-ritual-poster.jpg" aria-label="Illustrated Hand Ritual demonstration; instructions follow below"><source src="assets/tutorial/hand-ritual.mp4" type="video/mp4"></video>
-        <ol><li>Open palm + move left or right to browse. · 张开手掌，左右移动以浏览。</li><li>Point with one finger to aim. · 伸出食指瞄准。</li><li>Pinch and hold briefly to select one card. · 捏合并短暂停留，选取一张牌。</li><li>Open your hand before pinching again. Choose three cards. · 张开手后再次捏合，共选三张牌。</li></ol>
+        <p id="hand-tutorial-spread" data-i18n="tutorialSpread" hidden>The video shows a 3-card example. Keep drawing until you reach 5.</p>
+        <ol><li>Open palm + move left or right to browse. · 张开手掌，左右移动以浏览。</li><li>Point with one finger to aim. · 伸出食指瞄准。</li><li>Pinch and hold briefly to select one card. · 捏合并短暂停留，选取一张牌。</li><li>Open your hand before pinching again. · 张开手后再次捏合。</li></ol>
         <p>No camera is used for this video. Enable tracking afterward, or tap cards instead. · 教学视频不使用摄像头；之后可启用追踪，也可点击选牌。</p>
         <button class="button gold" id="hand-tutorial-done" type="button">Skip / Continue to ritual · 跳过 / 开始仪式</button>
       </section>
@@ -311,7 +325,7 @@
           <div class="gesture-zones" aria-hidden="true"><i data-zone="0">OPEN PALM · BROWSE</i><i data-zone="1">ONE FINGER · AIM</i><i data-zone="2">PINCH · SELECT</i></div>
           <div class="gesture-card-hud" aria-live="polite">
             <button class="gesture-candidate-card" id="gesture-candidate-card" type="button" aria-label="Draw highlighted hidden card 01 of 78"><small>HIGHLIGHTED</small><span id="gesture-candidate-index">01 / 78</span><em>TAP OR PINCH · 点击或捏合</em></button>
-            <div class="gesture-picked-cards" id="gesture-picked-cards"><i>01</i><i>02</i><i>03</i></div>
+            <div class="gesture-picked-cards" id="gesture-picked-cards"></div>
           </div>
           <div class="gesture-reticle"><span>✦</span></div>
           <div class="gesture-pointer" id="gesture-pointer" aria-hidden="true"><i></i><span>HAND · 手</span></div>
@@ -409,10 +423,10 @@
   </div>
 
   <script src="data.js?v=492b2d770365a5c2"></script>
-  <script src="logic.js?v=f94e6986cf8e660e"></script>
+  <script src="logic.js?v=87b56525ed2c52ff"></script>
   <script src="assets/vendor/mediapipe-hands/hands.js?v=a68b21c9553d6143"></script>
-  <script src="ai-contract.js?v=6b29bc6e919afc35"></script>
+  <script src="ai-contract.js?v=d85c4895e5873fd9"></script>
   <script src="ai-config.js?v=6260b36f5057c955"></script>
-  <script src="app.js?v=a4bf4b9e965d5ff0"></script>
+  <script src="app.js?v=ed782ca74dac0436"></script>
 </body>
 </html>

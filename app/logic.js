@@ -63,9 +63,18 @@
   ]));
   const pairKey = (left, right) => [left, right].sort().join('|');
 
+  const spreadPositions = [
+    ['situation','Situation','现状'],
+    ['challenge','Challenge','挑战'],
+    ['guidance','Guidance','指引'],
+    ['perspective','Another perspective','另一视角'],
+    ['next step','Next step','下一步']
+  ];
+  const isSpreadSize = size => size === 3 || size === 5;
+
   function cardText(card, reversed, position) {
     const orientation = card[reversed ? 'reversed' : 'upright'];
-    return {keywords:card.keywords, core:orientation.core, tension:orientation.tension, reflection:orientation.reflection, action:orientation.action, position:card.position[position]};
+    return {keywords:card.keywords, core:orientation.core, tension:orientation.tension, reflection:orientation.reflection, action:orientation.action, position:position==='perspective'?orientation.reflection:position==='next step'?orientation.action:card.position[position]};
   }
 
   const isReversed = card => Boolean(card?.isReversed ?? (typeof card?.reversed === 'boolean' ? card.reversed : false));
@@ -75,8 +84,9 @@
   }
 
   function synthesizeReading(cards) {
-    if (!Array.isArray(cards) || cards.length !== 3) throw new Error('A synthesis requires exactly three cards.');
-    const positions=['situation','challenge','guidance'], clauses=cards.map((card,index)=>cardText(card,isReversed(card),positions[index]).position), relation=spreadRelation(cards);
+    if (!Array.isArray(cards) || !isSpreadSize(cards.length)) throw new Error('A synthesis requires three or five cards.');
+    const clauses=cards.map((card,index)=>cardText(card,isReversed(card),spreadPositions[index][0]).position), relation=spreadRelation(cards);
+    const last=cards.at(-1), action=cardText(last,isReversed(last),spreadPositions[cards.length-1][0]).action;
     const bridge={
       reinforcement:{en:'Together, the Challenge and Guidance reinforce the same priority.',zh:'挑战与指引共同强调同一个重点。'},
       contrast:{en:'The Challenge and Guidance pull in different directions; hold the contrast before choosing.',zh:'挑战与指引指向不同方向；先容纳这种对照，再作选择。'},
@@ -84,8 +94,9 @@
       balance:{en:'The Challenge and Guidance ask for balance rather than an extreme.',zh:'挑战与指引要求的是平衡，而非走向极端。'},
       direct:{en:'',zh:''}
     }[relation];
-    const join=locale=>[clauses[0][locale],clauses[1][locale],clauses[2][locale],bridge[locale],cards[2][isReversed(cards[2])?'reversed':'upright'].action[locale]].filter(Boolean).join(locale==='zh'?'':' ');
-    return {relation,en:join('en'),zh:join('zh'),movement:{en:clauses.map(value=>value.en).join(' '),zh:clauses.map(value=>value.zh).join('')},action:cardText(cards[2],isReversed(cards[2]),'guidance').action};
+    const join=(parts,locale)=>parts.map(part=>part[locale]).filter(Boolean).join(locale==='zh'?'':' ');
+    const synthesis=[...clauses.slice(0,3),bridge,...(cards.length===5?clauses.slice(3):[action])];
+    return {relation,en:join(synthesis,'en'),zh:join(synthesis,'zh'),movement:{en:join(clauses,'en'),zh:join(clauses,'zh')},action};
   }
 
   function clone(value) {
@@ -98,14 +109,14 @@
     return Object.freeze(value);
   }
 
-  function createReadingSnapshot({snapshot,cards,language,question,readingCreatedAt,meaningEdition,legacy=false,legacyLabel='',focusedReading=null,focusedChoices=null}) {
+  function createReadingSnapshot({snapshot,cards,language,question,readingCreatedAt,meaningEdition,topic=null,legacy=false,legacyLabel='',focusedReading=null,focusedChoices=null}) {
     if (snapshot?.version === 2) return deepFreeze(clone(snapshot));
     const capturedCards=clone(cards);
-    if (!Array.isArray(capturedCards) || capturedCards.length !== 3) throw new Error('A snapshot requires exactly three cards.');
+    if (!Array.isArray(capturedCards) || !isSpreadSize(capturedCards.length)) throw new Error('A snapshot requires three or five cards.');
     const reading=synthesizeReading(capturedCards);
     if(focusedReading){focusedReading=globalThis.CELESTIAL_AI.validateResult(focusedReading);reading.en=focusedReading.en;reading.zh=focusedReading.zh;}
-    return deepFreeze({version:2,focusedReading:clone(focusedReading),focusedChoices:clone(focusedChoices),language:String(language),legacy:Boolean(legacy),legacyLabel:String(legacyLabel),readingCreatedAt:String(readingCreatedAt),meaningEdition:String(meaningEdition),question:String(question),cards:capturedCards,synthesis:{en:reading.en,zh:reading.zh},movement:clone(reading.movement),groundedAction:clone(reading.action),relation:reading.relation});
+    return deepFreeze({version:2,topic,focusedReading:clone(focusedReading),focusedChoices:clone(focusedChoices),language:String(language),legacy:Boolean(legacy),legacyLabel:String(legacyLabel),readingCreatedAt:String(readingCreatedAt),meaningEdition:String(meaningEdition),question:String(question),cards:capturedCards,synthesis:{en:reading.en,zh:reading.zh},movement:clone(reading.movement),groundedAction:clone(reading.action),relation:reading.relation});
   }
 
-  globalThis.CELESTIAL_LOGIC = Object.freeze({audioPreferences, pinchConfig, freshPinchState, updatePinch, isReversed, cardText, spreadRelation, synthesizeReading, createReadingSnapshot});
+  globalThis.CELESTIAL_LOGIC = Object.freeze({audioPreferences, pinchConfig, freshPinchState, updatePinch, isReversed, cardText, spreadPositions, isSpreadSize, spreadRelation, synthesizeReading, createReadingSnapshot});
 })();

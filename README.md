@@ -24,7 +24,9 @@ The core tarot experience works without hand tracking. The optional **Hand Ritua
 
 ## What’s new in v0.3.9
 
-Optional Gemini reflections use your selected topic, situation, desired clarity and three drawn cards. Your written question stays on your device. Explicit consent is required; offline readings remain available when AI is unavailable. AI is supported on the live website; locally hosted packages retain offline readings.
+Choose a topic and a three- or five-card spread before shuffling. Both spreads support tapping and the optional Hand Ritual.
+
+Optional Gemini reflections use your selected topic, situation, desired clarity and drawn cards. Your written question stays on your device. Explicit consent is required; offline readings remain available when AI is unavailable. AI is supported on the live website; locally hosted packages retain offline readings.
 
 Antique-gallery layouts, locally bundled Cormorant Garamond and Noto Serif SC display typography with Manrope and Noto Sans SC body text, clearer bilingual hierarchy, candlelit antique-gold headlines and dark umber surfaces, and coordinated page and ritual transitions. Existing save/export animations are preserved.
 
