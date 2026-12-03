@@ -18,7 +18,7 @@ manifest = json.loads((root / 'asset-manifest.json').read_text())
 files = {item['url']: item for item in manifest['files']}
 files['./gallery.css'] = {'url': './gallery.css', 'mime': 'text/css; charset=utf-8', 'pack': 'core'}
 files['./assets/fonts/manrope-variable.ttf'] = {'url':'./assets/fonts/manrope-variable.ttf','mime':'font/ttf','pack':'core'}
-for font in ['archive-display.woff2','archive-song.woff2']:
+for font in ['archive-display.woff2','archive-song.woff2','bodoni-moda-latin.woff2','ma-shan-zheng-seal.woff2']:
     files['./assets/fonts/'+font]={'url':'./assets/fonts/'+font,'mime':'font/woff2','pack':'core'}
 for name in ['ai-contract.js','ai-config.js']:
     files['./'+name]={'url':'./'+name,'mime':'text/javascript; charset=utf-8','pack':'core'}

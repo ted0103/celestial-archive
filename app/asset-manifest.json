@@ -1,8 +1,8 @@
 {
-  "releaseId": "6d5b05e4c0c12ed9",
+  "releaseId": "0e94bf98f011b8b9",
   "generatedAt": "2026-10-24T00:00:00Z",
   "totals": {
-    "coreBytes": 12198254,
+    "coreBytes": 12247293,
     "gestureBytes": 20795419
   },
   "files": [
@@ -22,9 +22,9 @@
     },
     {
       "url": "./app.js",
-      "bytes": 133487,
+      "bytes": 133711,
       "mime": "text/javascript; charset=utf-8",
-      "sha256": "139a77a642423610883ad4b336ba735ff319a74b3aa9c5944c9b865b4c3958cf",
+      "sha256": "6716090758393b8d00ba3ac4a8ab7393969ce97ed95cc47af3b553815559790b",
       "pack": "core"
     },
     {
@@ -658,6 +658,13 @@
       "sha256": "5a22f2eec2fd2576b3c9a8f68ea92619146b4a70d7b63b6c9de4cdc9de3086cf"
     },
     {
+      "url": "./assets/fonts/bodoni-moda-latin.woff2",
+      "mime": "font/woff2",
+      "pack": "core",
+      "bytes": 46248,
+      "sha256": "fe710b15e2acd1f30159cec96b10c3455a32d27104c29d4027c5465d81fc11fe"
+    },
+    {
       "url": "./assets/fonts/celestial-cjk.ttf",
       "bytes": 413404,
       "mime": "font/ttf",
@@ -677,6 +684,13 @@
       "mime": "font/ttf",
       "sha256": "a1d92abc6b02a87faed23d98067ab1027e8e95242fd7c9978a072ea383b89d1a",
       "pack": "core"
+    },
+    {
+      "url": "./assets/fonts/ma-shan-zheng-seal.woff2",
+      "mime": "font/woff2",
+      "pack": "core",
+      "bytes": 1288,
+      "sha256": "094a132ae81a63c86832db53a1a2ab58205407c40508b1c263df4f443f13c6a4"
     },
     {
       "url": "./assets/fonts/manrope-variable.ttf",
@@ -808,14 +822,14 @@
       "url": "./gallery.css",
       "mime": "text/css; charset=utf-8",
       "pack": "core",
-      "bytes": 81937,
-      "sha256": "4b479e4fe62b0cd6cbce357f14a1bfef0e924f33334c0727fd43046f2e3663eb"
+      "bytes": 83216,
+      "sha256": "7d8d52fdc3cf8eb1a046ee1345099960e9695fa8659d190a0c74a9e9b964d1af"
     },
     {
       "url": "./index.html",
       "bytes": 32864,
       "mime": "text/html; charset=utf-8",
-      "sha256": "f63f6592ee36af63c9c12381fe9fffbfaf46e7a608aa06dab86f01542d6d402c",
+      "sha256": "38b6ee8672e9c13710955e4749c42e14ae0b922b4b0438a6ac11812360beeae4",
       "pack": "core"
     },
     {
