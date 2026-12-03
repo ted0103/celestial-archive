@@ -1,5 +1,5 @@
 {
-  "releaseId": "c76e5f411f841fad",
+  "releaseId": "8fdbe989eb3e14ce",
   "generatedAt": "2026-10-24T00:00:00Z",
   "totals": {
     "coreBytes": 12248169,
@@ -24,7 +24,7 @@
       "url": "./app.js",
       "bytes": 134586,
       "mime": "text/javascript; charset=utf-8",
-      "sha256": "4db2656a388dcae8ba14ba02dd00532879efd14ace356c03902c258c5e7b7796",
+      "sha256": "a677e740015a27b27f758e1b007b7c8934d248713c6872700fafa9ea97f628c2",
       "pack": "core"
     },
     {
@@ -829,7 +829,7 @@
       "url": "./index.html",
       "bytes": 32865,
       "mime": "text/html; charset=utf-8",
-      "sha256": "42aef425a9ea188a6bff34f4779760374ad43d801c697ab37f600b1edcd327fc",
+      "sha256": "10b0ce37b1d175d1c4ce620bcb5a9b328aa33496e540e52c2b00f93618ab27ce",
       "pack": "core"
     },
     {

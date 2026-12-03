@@ -305,8 +305,8 @@
     async cue(kind='tap'){
       if(!this.sfx||!this.preferences.sfxVolume||!await this.ensureAudioRunning()||!this.sfx)return;
       if(kind==='tap'){
-        this.tone(580,.052,'triangle',.115,0,.003);
-        this.tone(1420,.026,'sine',.045,0,.002);
+        this.tone(580,.052,'triangle',.138,0,.003);
+        this.tone(1420,.026,'sine',.054,0,.002);
         return;
       }
       const root={gateway:196,ritual:220,arcana:247,chamber:174,grimoire:262}[activeRoute]||220;
