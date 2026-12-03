@@ -25,6 +25,7 @@ jobs:
         run: |
           node tests/ai-reading.mjs
           node tests/scene-motion.cjs
+          node --test tests/click-sound.cjs
           node tests/hand-ritual.cjs
           node tests/hand-tutorial.cjs
           node tests/session-storage.cjs
