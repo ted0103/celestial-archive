@@ -39,7 +39,7 @@
     tutorialSpread:["The video shows a 3-card example. Keep drawing until you reach 5.","视频以三张牌为例。本次请继续抽满五张。"], restartDraw:["Restart draw","重新抽牌"], deckScroll:["Scroll left to right through all 78 cards.","从左向右滑动，浏览全部 78 张牌。"], reveal:["Reveal the reading","揭示解读"], meaningTitle:["The pattern between the cards","牌与牌之间的纹理"], synthesis:["Synthesis","综合解读"], synthesisCopy:["A beginning asks for trust, uncertainty asks for patience, and the heart asks to remain open. Move carefully, but keep moving.","新的开始需要信任，不确定需要耐心，而心仍需保持敞开。谨慎前行，但不要停下。"],
     includeSave:["Include question when saving","保存时包含问题"], includeExport:["Include question in exported image","导出图片时包含问题"], includeCopy:["Include question when copying","复制时包含问题"], save:["Save","保存"], export:["Export image","导出图片"], copy:["Copy meaning","复制解读"], newReading:["New reading","新的解读"],
     searchCards:["Search all 78 cards","搜索全部78张牌"], all:["All 78","全部78张"], proofLimit:["78 original cards.","78 张原创卡牌。"], chamberLede:["Readings you chose to save on this device.","你选择保存在本机的解读。"],
-    settings:["Settings","设置"], language:["Language","语言"], music:["Ambient music","环境音乐"], musicNote:["Enchanted Valley — Ondrosik · CC0","《Enchanted Valley》— Ondrosik · CC0"], sfx:["Interaction sound","交互声音"], sfxNote:["Menus, cards, save, export, and gestures","菜单、卡牌、保存、导出与手势"], motion:["Motion","动效"], motionNote:["Morph, gallery, reveal, paper, and ambient layers","变形、画廊、揭示、纸张与环境层"], handNote:["Optional invisible local motion tracking; never required","可选的本地隐形动作追踪；永不强制"],
+    settings:["Settings","设置"], language:["Language","语言"], music:["Ambient music","环境音乐"], musicNote:["Enchanted Valley — Ondrosik · CC0","《Enchanted Valley》— Ondrosik · CC0"], sfx:["Interaction sound","交互声音"], sfxNote:["Clicks, cards, save, export, and gestures","点击、卡牌、保存、导出与手势"], motion:["Motion","动效"], motionNote:["Morph, gallery, reveal, paper, and ambient layers","变形、画廊、揭示、纸张与环境层"], handNote:["Optional invisible local motion tracking; never required","可选的本地隐形动作追踪；永不强制"],
     reviewTitle:["Approved R1.0 baseline","已批准的 R1.0 基准"], reviewIntro:["All finite proof cases were approved on 18 July 2026. They now define the locked baseline for full-deck generation; production remains gated by the completed catalog.","全部有限审核项目已于 2026 年 7 月 18 日获批。它们现为完整牌组生成的锁定基准；生产整合仍须等待完整牌组审核。"], handPrompt:["Open palm to browse. Point to aim. Pinch to select.","张开手掌浏览。伸出食指瞄准。捏合手指选牌。"], handPrivacy:["The camera works only as an invisible local hand-landmark sensor. Its preview is never shown, stored, or uploaded.","摄像头仅作为不可见的本地手部关键点传感器；画面不会显示、保存或上传。"], simulate:["Simulate selection","模拟选择"]
   };
 
@@ -245,20 +245,70 @@
     syncControls(){const p=this.preferences,music=$('#music-setting'),sfx=$('#sfx-setting'),musicVolume=$('#music-volume'),sfxVolume=$('#sfx-volume');if(music)music.checked=p.musicEnabled;if(sfx)sfx.checked=p.sfxEnabled;if(musicVolume)musicVolume.value=String(p.musicVolume);if(sfxVolume)sfxVolume.value=String(p.sfxVolume);if($('#music-volume-value'))$('#music-volume-value').textContent=`${p.musicVolume}%`;if($('#sfx-volume-value'))$('#sfx-volume-value').textContent=`${p.sfxVolume}%`;if($('#sound-toggle'))$('#sound-toggle').textContent=p.musicEnabled||p.sfxEnabled?'♫':'∅';}
     applyGains(){this.track.volume=this.preferences.musicVolume/100;if(this.ctx)this.sfxBus.gain.setTargetAtTime(this.preferences.sfxEnabled?this.preferences.sfxVolume/100:0,this.ctx.currentTime,.012);}
     updateState(){const running=this.allowed&&(this.preferences.musicEnabled?!this.track.paused:this.ctx?.state==='running'),state=!this.allowed?'locked':running?'running':'suspended',node=$('#audio-state');if(node){node.dataset.state=state;node.textContent=state==='running'?'SOUND RUNNING · 声音运行中':state==='suspended'?'TAP ANY CONTROL TO RESUME · 点击任意控件恢复声音':'SOUND LOCKED UNTIL ENTER · 声音将在进入后开启';}recordDiagnostic('audio-state',{state,musicGain:this.preferences.musicVolume/100,sfxGain:this.preferences.sfxVolume/100});}
-    async unlock(){this.allowed=true;await this.syncMusic();return this.ensureAudioRunning();}
+    unlock(){
+      this.allowed=true;
+      void this.syncMusic();
+      return this.cue('tap');
+    }
     async syncMusic(){if(!this.allowed||!this.preferences.musicEnabled||document.visibilityState!=='visible'){this.track.pause();this.updateState();return false;}try{await this.track.play();this.updateState();return true;}catch{this.updateState();return false;}}
     async ensureAudioRunning(){
-      if(!this.allowed)return false;if(this.resumePromise)return this.resumePromise;
-      this.resumePromise=(async()=>{try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){this.updateState();return false;}this.ctx=new AC();this.sfxBus=this.ctx.createGain();const compressor=this.ctx.createDynamicsCompressor();this.master=this.ctx.createGain();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=6;compressor.attack.value=.003;compressor.release.value=.25;this.master.gain.value=.85;this.sfxBus.connect(compressor);compressor.connect(this.master);this.master.connect(this.ctx.destination);this.ctx.addEventListener('statechange',()=>this.updateState());this.applyGains();}if(this.ctx.state!=='running')await this.ctx.resume();await this.syncMusic();this.updateState();return this.ctx.state==='running';}catch{this.updateState();return false;}finally{this.resumePromise=null;}})();return this.resumePromise;
+      if(!this.allowed)return false;
+      if(this.ctx?.state==='running')return true;
+      try{
+        if(!this.ctx){
+          const AudioContext=window.AudioContext||window.webkitAudioContext;
+          if(!AudioContext)return false;
+          const ctx=new AudioContext(),sfxBus=ctx.createGain(),compressor=ctx.createDynamicsCompressor(),master=ctx.createGain();
+          compressor.threshold.value=-18;
+          compressor.knee.value=18;
+          compressor.ratio.value=6;
+          compressor.attack.value=.003;
+          compressor.release.value=.25;
+          master.gain.value=.85;
+          sfxBus.connect(compressor);
+          compressor.connect(master);
+          master.connect(ctx.destination);
+          this.ctx=ctx;
+          this.sfxBus=sfxBus;
+          this.master=master;
+          ctx.addEventListener('statechange',()=>this.updateState());
+          this.applyGains();
+        }
+        if(this.ctx.state!=='running'){
+          this.resumePromise??=this.ctx.resume();
+          await this.resumePromise;
+        }
+        return this.ctx.state==='running';
+      }catch{
+        return false;
+      }finally{
+        this.resumePromise=null;
+        this.updateState();
+      }
     }
-    async tone(freq=440,duration=.14,type="sine",gain=.12,delay=0){
-      if(!this.preferences.sfxEnabled||!await this.ensureAudioRunning())return;
-      const now=this.ctx.currentTime+delay,osc=this.ctx.createOscillator(),amp=this.ctx.createGain(),filter=this.ctx.createBiquadFilter();
-      osc.type=type;osc.frequency.setValueAtTime(freq,now);filter.type="lowpass";filter.frequency.value=2200;amp.gain.setValueAtTime(.0001,now);amp.gain.exponentialRampToValueAtTime(gain,now+.018);amp.gain.exponentialRampToValueAtTime(.0001,now+duration);
-      osc.connect(filter);filter.connect(amp);amp.connect(this.sfxBus);osc.start(now);osc.stop(now+duration+.04);
+    tone(freq,duration,type,gain,delay=0,attack=.018){
+      const now=this.ctx.currentTime+delay;
+      const osc=this.ctx.createOscillator(),amp=this.ctx.createGain(),filter=this.ctx.createBiquadFilter();
+      osc.type=type;
+      osc.frequency.setValueAtTime(freq,now);
+      filter.type='lowpass';
+      filter.frequency.value=2200;
+      amp.gain.setValueAtTime(.0001,now);
+      amp.gain.exponentialRampToValueAtTime(gain,now+attack);
+      amp.gain.exponentialRampToValueAtTime(.0001,now+duration);
+      osc.connect(filter);
+      filter.connect(amp);
+      amp.connect(this.sfxBus);
+      osc.start(now);
+      osc.stop(now+duration+.04);
     }
-    async cue(kind="tap"){
-      if(!this.preferences.sfxEnabled||!await this.ensureAudioRunning())return;
+    async cue(kind='tap'){
+      if(!this.sfx||!this.preferences.sfxVolume||!await this.ensureAudioRunning()||!this.sfx)return;
+      if(kind==='tap'){
+        this.tone(580,.052,'triangle',.115,0,.003);
+        this.tone(1420,.026,'sine',.045,0,.002);
+        return;
+      }
       const root={gateway:196,ritual:220,arcana:247,chamber:174,grimoire:262}[activeRoute]||220;
       if(kind==="flip"){this.tone(root*2,.35,"triangle",.13);this.tone(root*3,.45,"sine",.07,.08);}
       else if(kind==="save"){[1,1.25,1.5,2].forEach((n,i)=>this.tone(root*n,.25,"triangle",.08,i*.1));}
@@ -267,7 +317,6 @@
       else if(kind==="select")this.tone(root*1.5,.13,"triangle",.09);
       else if(kind==="route"){this.tone(root,.25,"sine",.08);this.tone(root*1.5,.38,"triangle",.06,.07);}
       else if(kind==="confirm"){this.tone(root*2,.16,"sine",.09);this.tone(root*2.5,.2,"sine",.06,.08);}
-      else this.tone(root*2.2,.055,"sine",.035);
     }
   }
   const sound = new SoundEngine();
@@ -683,7 +732,15 @@
 
   $('#enter-button').addEventListener('click',enterArchive);
   $$('.route-control').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.route,button)));
-  document.addEventListener('pointerdown',event=>{burstClick(event.clientX,event.clientY);if(event.target.closest('button,label,input,textarea'))sound.cue('tap');});
+  function playControlSound(event){
+    if(!event.isTrusted||!sound.allowed)return;
+    const control=event.target.closest('button,a[href],input,select,textarea,summary');
+    if(!control||control.matches(':disabled,[aria-disabled="true"],.is-picked,#enter-button,#sound-toggle,#sfx-setting'))return;
+    if(sound.music&&sound.track.paused)void sound.syncMusic();
+    void sound.cue('tap');
+  }
+  document.addEventListener('pointerdown',event=>burstClick(event.clientX,event.clientY));
+  document.addEventListener('click',playControlSound,{capture:true});
   $('#begin-ritual').addEventListener('click',beginRitual);$('#restart-draw').addEventListener('click',restartDrawingSession);$('#change-reading-setup').addEventListener('click',()=>resetReading(false,true));$('#restart-reading').addEventListener('click',restartDrawingSession);$('#reveal-cards').addEventListener('click',revealReading);$('#save-reading').addEventListener('click',saveReading);$('#export-reading').addEventListener('click',event=>exportReading(null,event.currentTarget));$('#copy-reading').addEventListener('click',copyReading);$('#new-reading').addEventListener('click',()=>resetReading(true));$('#close-meaning').addEventListener('click',()=>resetReading(true));
   $('#export-generate').addEventListener('click',generateExport);$('#export-cancel').addEventListener('click',closeExportDialog);$('#export-render-cancel').addEventListener('click',closeExportDialog);$('#export-close').addEventListener('click',closeExportDialog);$('#export-error-close').addEventListener('click',closeExportDialog);$('#export-retry').addEventListener('click',generateExport);$('#export-copy-report').addEventListener('click',()=>copyExportSnapshot(exportSnapshot));$('#export-error-copy-report').addEventListener('click',()=>copyExportSnapshot(exportSnapshot));$$('#export-page-one,#export-page-two').forEach(link=>link.addEventListener('click',()=>sound.cue('confirm')));$('#export-dialog').addEventListener('cancel',event=>{event.preventDefault();closeExportDialog();});$('#export-dialog').addEventListener('close',cleanupExportDialog);addEventListener('pagehide',()=>{exportGeneration++;releaseExportUrls();});
   $('#card-search').addEventListener('input',renderArcana);$$('.filter-row .chip').forEach(button=>button.addEventListener('click',()=>{$$('.filter-row .chip').forEach(item=>item.classList.remove('is-active'));button.classList.add('is-active');renderArcana();}));
@@ -694,8 +751,16 @@
   $('#prepare-core').addEventListener('click',()=>prepareOfflinePack('core'));$('#prepare-gesture').addEventListener('click',()=>prepareOfflinePack('gesture'));
   $('#diagnostic-settings').addEventListener('toggle',event=>{if(event.currentTarget.open)refreshDiagnostics();});$('#refresh-diagnostics').addEventListener('click',refreshDiagnostics);$('#export-diagnostics').addEventListener('click',exportDiagnostics);
   $('#install-app').addEventListener('click',installApp);addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('#install-app').hidden=false;});addEventListener('appinstalled',()=>{installPrompt=null;$('#install-app').hidden=true;showToast(bilingual('The archive is installed.','秘典已安装。'));});if(/iPad|iPhone|iPod/.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches)$('#ios-install-note').hidden=false;
-  $$('#language-control button').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language)));$('#music-setting').addEventListener('change',event=>sound.setPreferences({musicEnabled:event.target.checked}));$('#sfx-setting').addEventListener('change',event=>sound.setPreferences({sfxEnabled:event.target.checked}));$('#music-volume').addEventListener('input',event=>sound.setPreferences({musicVolume:Number(event.target.value)}));$('#sfx-volume').addEventListener('input',event=>sound.setPreferences({sfxVolume:Number(event.target.value)}));$('#motion-setting').addEventListener('change',event=>document.documentElement.dataset.motion=event.target.checked?'on':'off');$('#hand-setting').addEventListener('change',event=>$('#hand-ritual').hidden=!event.target.checked);$('#opening-setting').addEventListener('change',event=>localStorage.setItem('celestial-opening',event.target.checked?'on':'off'));
-  $('#sound-toggle').addEventListener('click',()=>{const enabled=sound.music||sound.sfx;sound.setPreferences({musicEnabled:!enabled,sfxEnabled:!enabled});showToast(!enabled?'Sound on':'Sound off');});
+  $$('#language-control button').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language)));$('#music-setting').addEventListener('change',event=>sound.setPreferences({musicEnabled:event.target.checked}));$('#sfx-setting').addEventListener('change',event=>{
+    sound.setPreferences({sfxEnabled:event.target.checked});
+    if(event.target.checked)void sound.cue('tap');
+  });$('#music-volume').addEventListener('input',event=>sound.setPreferences({musicVolume:Number(event.target.value)}));$('#sfx-volume').addEventListener('input',event=>sound.setPreferences({sfxVolume:Number(event.target.value)}));$('#motion-setting').addEventListener('change',event=>document.documentElement.dataset.motion=event.target.checked?'on':'off');$('#hand-setting').addEventListener('change',event=>$('#hand-ritual').hidden=!event.target.checked);$('#opening-setting').addEventListener('change',event=>localStorage.setItem('celestial-opening',event.target.checked?'on':'off'));
+  $('#sound-toggle').addEventListener('click',()=>{
+    const enabled=sound.music||sound.sfx;
+    sound.setPreferences({musicEnabled:!enabled,sfxEnabled:!enabled});
+    if(!enabled)void sound.cue('tap');
+    showToast(!enabled?'Sound on':'Sound off');
+  });
   $('#gesture-speed').addEventListener('input',event=>$('#gesture-speed-value').textContent=`${Number(event.target.value).toFixed(1)}×`);$('#gesture-sensitivity').addEventListener('input',event=>{$('#gesture-sensitivity-value').textContent=`${event.target.value} / 100`;resetGesturePinch();});
   const handTutorialKey='celestial-hand-tutorial-v1';
   function showHandTutorial(){
