@@ -1,8 +1,8 @@
 {
-  "releaseId": "c8d8ea99669679f6",
+  "releaseId": "6d5b05e4c0c12ed9",
   "generatedAt": "2026-10-24T00:00:00Z",
   "totals": {
-    "coreBytes": 12177013,
+    "coreBytes": 12198254,
     "gestureBytes": 20795419
   },
   "files": [
@@ -22,9 +22,9 @@
     },
     {
       "url": "./app.js",
-      "bytes": 133502,
+      "bytes": 133487,
       "mime": "text/javascript; charset=utf-8",
-      "sha256": "ed782ca74dac04368690ab44a791a52415dbe84b253da00c7f8885420449341b",
+      "sha256": "139a77a642423610883ad4b336ba735ff319a74b3aa9c5944c9b865b4c3958cf",
       "pack": "core"
     },
     {
@@ -808,14 +808,14 @@
       "url": "./gallery.css",
       "mime": "text/css; charset=utf-8",
       "pack": "core",
-      "bytes": 59338,
-      "sha256": "a9f21a9e756d805ce49629a3f04631d093051699096f10760ba782d453cbbe4e"
+      "bytes": 81937,
+      "sha256": "4b479e4fe62b0cd6cbce357f14a1bfef0e924f33334c0727fd43046f2e3663eb"
     },
     {
       "url": "./index.html",
-      "bytes": 34207,
+      "bytes": 32864,
       "mime": "text/html; charset=utf-8",
-      "sha256": "57b83fbfcd09af44db897f12f26efd7e3078500ac621e19917299dd75e78a008",
+      "sha256": "f63f6592ee36af63c9c12381fe9fffbfaf46e7a608aa06dab86f01542d6d402c",
       "pack": "core"
     },
     {
